@@ -1,0 +1,857 @@
+<title>Areej & Noby Cosmetics</title>
+<meta name="claude:search" content="Areej & Noby Cosmetics luxury beauty brand featuring an expanded collection of skincare serums, vibrant lipsticks, glowing highlighters, and nourishing oils. Includes an interactive routine builder and clean editorial design.">
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<style>
+  /*
+     Color: Warm ivory (#FBF9F5) with rich terracotta/amber (#C87D55) and deep charcoal (#1C1C1C).
+     Type: Cormorant Garamond for luxurious editorial headings, Plus Jakarta Sans for refined UI text.
+     Layout: Modular editorial grid with generous whitespace and breathable product cards.
+  */
+
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #FBF9F5;
+    --fg: #1C1C1C;
+    --fg-muted: #66635B;
+    --accent: #C87D55;
+    --accent-light: #F2E8E1;
+    --surface: #FFFFFF;
+    --border: #E8E3DA;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --gutter: max(16px, env(safe-area-inset-left, 0px));
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141412;
+      --fg: #F4F1EA;
+      --fg-muted: #A3A099;
+      --accent: #D99B78;
+      --accent-light: #2D2420;
+      --surface: #1E1E1C;
+      --border: #2E2D2A;
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #141412;
+    --fg: #F4F1EA;
+    --fg-muted: #A3A099;
+    --accent: #D99B78;
+    --accent-light: #2D2420;
+    --surface: #1E1E1C;
+    --border: #2E2D2A;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--safe-top);
+    z-index: 100;
+    background: var(--surface);
+  }
+
+  h1, h2, h3, .serif {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .container {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  header {
+    position: sticky;
+    top: var(--safe-top);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    z-index: 90;
+    padding-block: 1.25rem;
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: inherit;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    padding-block: 5rem 7rem;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .hero-content h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-content p {
+    font-size: 1.15rem;
+    color: var(--fg-muted);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 1rem 2.75rem;
+    background: var(--fg);
+    color: var(--bg);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    background: var(--accent);
+  }
+
+  .hero-image {
+    aspect-ratio: 4/5;
+    background: var(--accent-light);
+    border-radius: 250px 250px 0 0;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Category Filter Bar */
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    color: var(--fg-muted);
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+
+  /* Products Section */
+  .section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-title h2 {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    font-weight: 400;
+  }
+
+  .section-title p {
+    color: var(--fg-muted);
+    font-size: 1rem;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 6rem;
+  }
+
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  }
+
+  .product-img-wrapper {
+    aspect-ratio: 1/1;
+    background: var(--accent-light);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-img-wrapper svg {
+    width: 60%;
+    height: 60%;
+    transition: transform 0.5s ease;
+  }
+
+  .product-card:hover .product-img-wrapper svg {
+    transform: scale(1.08);
+  }
+
+  .product-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+  }
+
+  .product-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+  }
+
+  .product-category {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .product-badge {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.5rem;
+    font-weight: 600;
+  }
+
+  .product-info h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .product-desc {
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    margin-top: auto;
+  }
+
+  .product-price {
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .add-cart-btn {
+    background: transparent;
+    border: 1px solid var(--fg);
+    color: var(--fg);
+    padding: 0.4rem 1rem;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .add-cart-btn:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  /* Routine Builder - Interactive */
+  .routine-builder {
+    background: var(--surface);
+    padding-block: 6rem;
+    border-block: 1px solid var(--border);
+  }
+
+  .builder-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .quiz-step {
+    display: none;
+  }
+
+  .quiz-step.active {
+    display: block;
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .option-btn {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--fg);
+  }
+
+  .option-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  /* Footer */
+  footer {
+    padding-block: 6rem 3rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .footer-brand h2 {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+  }
+
+  .footer-col h4 {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-links li {
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover {
+    color: var(--fg);
+  }
+
+  .copyright {
+    margin-top: 6rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--fg-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+    .hero-content p { margin-inline: auto; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: span 2; }
+    .options-grid { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+</style>
+
+<header>
+  <div class="container nav-inner">
+    <div class="logo serif">Areej & Noby</div>
+    <nav>
+      <ul>
+        <li><a href="#shop">Collection</a></li>
+        <li><a href="#skincare">Skincare</a></li>
+        <li><a href="#makeup">Makeup</a></li>
+        <li><a href="#routine">Ritual Builder</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <h1>Pure Botanicals, <br><em>Timeless Glow.</em></h1>
+        <p>Conscious beauty co-founded by Areej & Noby. Handcrafted botanical formulations and high-performance clean cosmetics for the modern sanctuary.</p>
+        <a href="#shop" class="btn">Explore All Products</a>
+      </div>
+      <div class="hero-image">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="500" fill="var(--accent-light)" />
+          <circle cx="200" cy="220" r="130" fill="var(--accent)" opacity="0.25" />
+          <path d="M120,380 Q200,280 280,380" stroke="var(--accent)" fill="none" stroke-width="2.5" />
+          <circle cx="200" cy="180" r="35" fill="var(--surface)" opacity="0.6" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="container">
+    <div class="section-title">
+      <h2>The Curated Collection</h2>
+      <p>Explore our expanded selection of artisanal skincare and luxury color cosmetics.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+      <button class="filter-btn" onclick="filterProducts('skincare')">Skincare</button>
+      <button class="filter-btn" onclick="filterProducts('makeup')">Makeup</button>
+      <button class="filter-btn" onclick="filterProducts('body')">Body & Oils</button>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+      <!-- Product 1 -->
+      <div class="product-card" data-category="skincare">
+        <div class="product-img-wrapper">
+          <span class="product-badge" style="position: absolute; top: 12px; left: 12px; z-index: 2;">Bestseller</span>
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="35" y="20" width="30" height="60" rx="3" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" />
+            <rect x="40" y="12" width="20" height="10" rx="2" fill="var(--fg)" />
+          </svg>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-top">
+              <span class="product-category">Skincare</span>
+            </div>
+            <h3>Areej Golden Nectar Serum</h3>
+            <p class="product-desc">Infused with 24k gold flakes and rare botanical stem cells for deep cellular rejuvenation.</p>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$68.00</span>
+            <button class="add-cart-btn" onclick="alert('Added Areej Golden Nectar Serum to bag')">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card" data-category="skincare">
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="25" width="40" height="50" rx="8" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" />
+            <path d="M35 45 H65" stroke="var(--accent)" stroke-width="1.5" />
+          </svg>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-top">
+              <span class="product-category">Skincare</span>
+              <span class="product-badge">New</span>
+            </div>
+            <h3>Noby Cloud Whipped Cream</h3>
+            <p class="product-desc">An ultra-lightweight barrier repair cream with niacinamide and wild chamomile.</p>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$54.00</span>
+            <button class="add-cart-btn" onclick="alert('Added Noby Cloud Whipped Cream to bag')">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" data-category="makeup">
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="42" y="20" width="16" height="60" rx="8" fill="var(--accent)" />
+            <rect x="40" y="15" width="20" height="10" rx="2" fill="var(--fg)" />
+          </svg>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-top">
+              <span class="product-category">Makeup</span>
+            </div>
+            <h3>Desert Rose Satin Lipstick</h3>
+            <p class="product-desc">Rich pigment meets ultra-hydrating cupuacu butter for all-day velvet comfort.</p>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$32.00</span>
+            <button class="add-cart-btn" onclick="alert('Added Desert Rose Satin Lipstick to bag')">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card" data-category="makeup">
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="32" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" />
+            <circle cx="50" cy="50" r="24" fill="var(--surface)" />
+          </svg>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-top">
+              <span class="product-category">Makeup</span>
+              <span class="product-badge">Award Winner</span>
+            </div>
+            <h3>Aura Liquid Highlighter</h3>
+            <p class="product-desc">Imparts a lit-from-within candlelight glow with light-reflecting mineral pearls.</p>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$38.00</span>
+            <button class="add-cart-btn" onclick="alert('Added Aura Liquid Highlighter to bag')">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card" data-category="body">
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="55" rx="25" ry="30" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" />
+            <rect x="42" y="15" width="16" height="15" rx="2" fill="var(--fg)" />
+          </svg>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-top">
+              <span class="product-category">Body & Oils</span>
+            </div>
+            <h3>Noby Botanical Body Elixir</h3>
+            <p class="product-desc>">Fast-absorbing dry oil scented with organic jasmine, sandalwood, and sweet almond.</p>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$62.00</span>
+            <button class="add-cart-btn" onclick="alert('Added Noby Botanical Body Elixir to bag')">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card" data-category="skincare">
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="35" y="25" width="30" height="50" rx="4" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" />
+            <circle cx="50" cy="45" r="10" fill="var(--surface)" />
+          </svg>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-top">
+              <span class="product-category">Skincare</span>
+            </div>
+            <h3>Areej Clarifying Essence Toner</h3>
+            <p class="product-desc">Balances pH and refines pores with willow bark and organic rose water.</p>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$42.00</span>
+            <button class="add-cart-btn" onclick="alert('Added Areej Clarifying Essence Toner to bag')">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card" data-category="makeup">
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="35" y="30" width="30" height="40" rx="5" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" />
+            <path d="M40 45 L60 45" stroke="var(--fg)" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-top">
+              <span class="product-category">Makeup</span>
+            </div>
+            <h3>Silk Veil Setting Powder</h3>
+            <p class="product-desc">Micro-milled translucent powder that locks in makeup with a soft-focus finish.</p>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$40.00</span>
+            <button class="add-cart-btn" onclick="alert('Added Silk Veil Setting Powder to bag')">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card" data-category="body">
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="28" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" />
+            <path d="M35 50 L65 50" stroke="var(--accent)" stroke-width="1.5" />
+          </svg>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-top">
+              <span class="product-category">Body & Oils</span>
+              <span class="product-badge">Limited</span>
+            </div>
+            <h3>Amber & Fig Night Balm</h3>
+            <p class="product-desc">Rich overnight restorative treatment for dry cuticles, lips, and dry patches.</p>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$45.00</span>
+            <button class="add-cart-btn" onclick="alert('Added Amber & Fig Night Balm to bag')">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="routine" class="routine-builder">
+    <div class="container builder-container">
+      <div id="quiz-start" class="quiz-step active">
+        <div class="section-title">
+          <h2>Find Your Custom Ritual</h2>
+          <p>Answer 3 quick questions to discover your personalized Areej & Noby regimen.</p>
+        </div>
+        <button class="btn" onclick="nextStep(1)">Begin Consultation</button>
+      </div>
+
+      <div id="step-1" class="quiz-step">
+        <h3 class="serif" style="font-size: 2.5rem; margin-bottom: 1rem;">What is your primary skin concern?</h3>
+        <div class="options-grid">
+          <button class="option-btn" onclick="selectOption(1, 'Dryness & Barrier Support')">Dryness & Barrier Support</button>
+          <button class="option-btn" onclick="selectOption(1, 'Dullness & Loss of Glow')">Dullness & Loss of Glow</button>
+          <button class="option-btn" onclick="selectOption(1, 'Uneven Texture & Pores')">Uneven Texture & Pores</button>
+          <button class="option-btn" onclick="selectOption(1, 'Sensitivity & Redness')">Sensitivity & Redness</button>
+        </div>
+      </div>
+
+      <div id="step-2" class="quiz-step">
+        <h3 class="serif" style="font-size: 2.5rem; margin-bottom: 1rem;">What texture do you prefer most?</h3>
+        <div class="options-grid">
+          <button class="option-btn" onclick="selectOption(2, 'Rich & Nourishing Creams')">Rich & Nourishing Creams</button>
+          <button class="option-btn" onclick="selectOption(2, 'Lightweight Botanical Serums')">Lightweight Botanical Serums</button>
+          <button class="option-btn" onclick="selectOption(2, 'Silky Dry Oils')">Silky Dry Oils</button>
+          <button class="option-btn" onclick="selectOption(2, 'Refreshing Essences')">Refreshing Essences</button>
+        </div>
+      </div>
+
+      <div id="step-3" class="quiz-step">
+        <h3 class="serif" style="font-size: 2.5rem; margin-bottom: 1rem;">Your daily finish preference?</h3>
+        <div class="options-grid">
+          <button class="option-btn" onclick="selectOption(3, 'Dewy Glass Skin')">Dewy Glass Skin</button>
+          <button class="option-btn" onclick="selectOption(3, 'Velvet Soft-Matte')">Velvet Soft-Matte</button>
+          <button class="option-btn" onclick="selectOption(3, 'Natural Bare Skin')">Natural Bare Skin</button>
+          <button class="option-btn" onclick="selectOption(3, 'Luminous Radiance')">Luminous Radiance</button>
+        </div>
+      </div>
+
+      <div id="quiz-result" class="quiz-step">
+        <h2 class="serif" style="font-size: 3rem; margin-bottom: 1rem;">Your Tailored Regimen</h2>
+        <p id="result-text" style="font-size: 1.15rem; color: var(--fg-muted); margin-bottom: 2rem;"></p>
+        <div id="recommended-product" style="padding: 2.5rem; border: 1px solid var(--accent); background: var(--bg); margin-bottom: 2rem; text-align: left;">
+          <!-- Recommendation details -->
+        </div>
+        <button class="btn" onclick="resetQuiz()">Retake Consultation</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2 class="logo serif">Areej & Noby</h2>
+        <p style="max-width: 320px; color: var(--fg-muted); font-size: 0.9rem; font-weight: 300;">Crafting exquisite, high-performance clean cosmetics that honor ritual, nature, and individual beauty.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Collection</h4>
+        <ul class="footer-links">
+          <li><a href="#shop">New Arrivals</a></li>
+          <li><a href="#shop">Skincare Regimen</a></li>
+          <li><a href="#shop">Color Cosmetics</a></li>
+          <li><a href="#shop">Botanical Oils</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our House</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Areej & Noby</a></li>
+          <li><a href="#">Botanical Sourcing</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Press & Awards</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Client Care</h4>
+        <ul class="footer-links">
+          <li><a href="#">Complimentary Consultation</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Store Locator</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <div>&copy; 2026 Areej & Noby Cosmetics. All rights reserved.</div>
+      <div>Crafted with intention and botanicals.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  let quizData = { concern: '', texture: '', finish: '' };
+
+  function nextStep(step) {
+    document.querySelectorAll('.quiz-step').forEach(el => el.classList.remove('active'));
+    document.getElementById(`step-${step}`).classList.add('active');
+  }
+
+  function selectOption(step, value) {
+    if (step === 1) quizData.concern = value;
+    if (step === 2) quizData.texture = value;
+    if (step === 3) {
+      quizData.finish = value;
+      showResult();
+      return;
+    }
+    nextStep(step + 1);
+  }
+
+  function showResult() {
+    document.querySelectorAll('.quiz-step').forEach(el => el.classList.remove('active'));
+    const resultStep = document.getElementById('quiz-result');
+    resultStep.classList.add('active');
+
+    const resultText = document.getElementById('result-text');
+    const recommended = document.getElementById('recommended-product');
+
+    resultText.innerText = `Based on your focus for ${quizData.concern}, preferring ${quizData.texture}, and aiming for ${quizData.finish}, here is your curated ritual:`;
+
+    recommended.innerHTML = `
+      <h3 class="serif" style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--accent);">Your Signature Regimen Package</h3>
+      <p style="margin-bottom: 1rem; color: var(--fg-muted);">1. <strong>Areej Golden Nectar Serum</strong> ($68) — Morning cell renewal.</p>
+      <p style="margin-bottom: 1rem; color: var(--fg-muted);">2. <strong>Noby Cloud Whipped Cream</strong> ($54) — Lock in barrier hydration.</p>
+      <p style="margin-bottom: 1rem; color: var(--fg-muted);">3. <strong>Aura Liquid Highlighter</strong> ($38) — Complete your ${quizData.finish.toLowerCase()}.</p>
+    `;
+  }
+
+  function resetQuiz() {
+    quizData = { concern: '', texture: '', finish: '' };
+    document.querySelectorAll('.quiz-step').forEach(el => el.classList.remove('active'));
+    document.getElementById('quiz-start').classList.add('active');
+  }
+
+  function filterProducts(category) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    const cards = document.querySelectorAll('.product-card');
+    cards.forEach(card => {
+      if (category === 'all' || card.getAttribute('data-category') === category) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
